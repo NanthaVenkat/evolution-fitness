@@ -1,0 +1,17 @@
+/*
+Theme Name: Evolution Fitness Local
+Theme URI: https://evolutionfitness.in
+Description: A custom, high-performance, animation-rich WordPress theme for Evolution Fitness Club.
+Version: 1.0.0
+Author: Antigravity
+Author URI: https://gemini.google.com
+License: GNU General Public License v2 or later
+License URI: http://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: evolution-fitness
+Tags: black, dark, premium, gsap, responsive, custom
+*/
+
+/*
+All compiled Tailwind classes are enqueued separately from assets/css/theme-style.css
+to keep the styling modular and clean.
+*/

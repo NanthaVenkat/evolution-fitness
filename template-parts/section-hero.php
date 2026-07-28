@@ -9,13 +9,45 @@
 if (! defined('ABSPATH')) {
     exit; // Exit if accessed directly.
 }
+
+// Background Image Setup
+$bg_image_field = get_field('hero_background_image');
+$bg_image_url   = is_array($bg_image_field) ? $bg_image_field['url'] : $bg_image_field;
+$bg_image_alt   = is_array($bg_image_field) && !empty($bg_image_field['alt']) 
+    ? $bg_image_field['alt'] 
+    : esc_attr__('Dark moody gym interior with heavy iron weights, dim industrial lighting, premium fitness equipment', 'evolution-fitness');
+
+if (empty($bg_image_url)) {
+    $bg_image_url = 'https://img.rocket.new/generatedImages/rocket_gen_img_146f5083a-1772147435432.png';
+}
+
+// Left Column Content
+$badge_text     = get_field('hero_badge_text') ?: esc_html__("Saibaba Colony's Premium Fitness Destination", 'evolution-fitness');
+$headline_line1 = get_field('hero_headline_line1') ?: esc_html__('Transform Your', 'evolution-fitness');
+$headline_acc1  = get_field('hero_headline_accent1') ?: esc_html__('Body.', 'evolution-fitness');
+$headline_line2 = get_field('hero_headline_line2') ?: esc_html__('Transform Your', 'evolution-fitness');
+$headline_acc2  = get_field('hero_headline_accent2') ?: esc_html__('Life.', 'evolution-fitness');
+$subheadline    = get_field('hero_subheadline') ?: esc_html__('Premium Gym, Personal Training, Yoga & Zumba Programs Designed For Real Results in Coimbatore.', 'evolution-fitness');
+
+// Metrics
+$rating_score   = get_field('hero_rating_score') ?: '4.9';
+$rating_label   = get_field('hero_rating_label') ?: esc_html__('Google Rating', 'evolution-fitness');
+$members_count  = get_field('hero_members_count') ?: '5000+';
+$members_label  = get_field('hero_members_label') ?: esc_html__('Members Trained', 'evolution-fitness');
+
+// Form Column Content
+$form_badge     = get_field('hero_form_badge') ?: esc_html__('Free Consultation', 'evolution-fitness');
+$form_title     = get_field('hero_form_title') ?: esc_html__('Start Your Fitness Journey Today', 'evolution-fitness');
+$form_sub       = get_field('hero_form_subtitle') ?: esc_html__('Talk to our certified trainer — 100% free, no commitment.', 'evolution-fitness');
+$form_shortcode = get_field('hero_form_shortcode') ?: '[wpforms id="67"]';
+$form_note      = get_field('hero_form_privacy_note') ?: esc_html__("🔒 No spam. We'll call you within 2 hours.", 'evolution-fitness');
 ?>
 <section id="home" class="relative min-h-screen flex items-center overflow-hidden" style="min-height: 850px;">
 
     <!-- Background Image with Parallax wrapper -->
     <div class="absolute inset-0 z-0 hero-bg-img">
-        <img src="https://img.rocket.new/generatedImages/rocket_gen_img_146f5083a-1772147435432.png"
-            alt="<?php esc_attr_e('Dark moody gym interior with heavy iron weights, dim industrial lighting, premium fitness equipment', 'evolution-fitness'); ?>"
+        <img src="<?php echo esc_url($bg_image_url); ?>"
+            alt="<?php echo esc_attr($bg_image_alt); ?>"
             class="object-cover w-full h-full"
             loading="eager" />
 
@@ -33,21 +65,23 @@ if (! defined('ABSPATH')) {
             <div class="flex flex-col gap-6">
 
                 <!-- Location Tag -->
-                <div class="hero-badge-tag inline-flex items-center gap-2 px-4 py-2 rounded-full border border-primary/30 bg-primary/5 w-fit">
-                    <span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse-glow"></span>
-                    <span class="section-label text-primary" style="font-size: 0.65rem;">
-                        <?php esc_html_e("Saibaba Colony's Premium Fitness Destination", "evolution-fitness"); ?>
-                    </span>
-                </div>
+                <?php if ($badge_text): ?>
+                    <div class="hero-badge-tag inline-flex items-center gap-2 px-4 py-2 rounded-full border border-primary/30 bg-primary/5 w-fit">
+                        <span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse-glow"></span>
+                        <span class="section-label text-primary" style="font-size: 0.65rem;">
+                            <?php echo esc_html($badge_text); ?>
+                        </span>
+                    </div>
+                <?php endif; ?>
 
                 <!-- Headline -->
                 <h1 class="hero-headline text-hero-xl font-800 text-foreground leading-[1.0] tracking-tight">
-                    <?php esc_html_e('Transform Your', 'evolution-fitness'); ?>
-                    <span class="text-primary accent-glow-text"><?php esc_html_e('Body.', 'evolution-fitness'); ?></span>
+                    <?php echo esc_html($headline_line1); ?>
+                    <span class="text-primary accent-glow-text"><?php echo esc_html($headline_acc1); ?></span>
                     <br />
-                    <?php esc_html_e('Transform Your', 'evolution-fitness'); ?>
+                    <?php echo esc_html($headline_line2); ?>
                     <span class="relative">
-                        <?php esc_html_e('Life.', 'evolution-fitness'); ?>
+                        <?php echo esc_html($headline_acc2); ?>
                         <svg class="absolute -bottom-2 left-0 w-full" height="6" viewBox="0 0 200 6" fill="none" preserveAspectRatio="none">
                             <path d="M0 5 Q100 0 200 5" stroke="var(--primary)" stroke-width="2" fill="none" opacity="0.6" />
                         </svg>
@@ -55,19 +89,11 @@ if (! defined('ABSPATH')) {
                 </h1>
 
                 <!-- Subheadline -->
-                <p class="hero-subheadline text-lg text-[#888888] font-400 leading-relaxed max-w-lg">
-                    <?php esc_html_e('Premium Gym, Personal Training, Yoga & Zumba Programs Designed For Real Results in Coimbatore.', 'evolution-fitness'); ?>
-                </p>
-
-                <!-- Action Button -->
-                <!-- <div class="hero-cta-btns flex flex-wrap gap-3 mt-2">
-                    <a href="#hero-form" class="btn-primary px-7 py-3.5 rounded-xl text-[15px] font-700 inline-flex items-center gap-2">
-                        <`?php esc_html_e( 'Book Free Trial', 'evolution-fitness' ); ?>
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M5 12h14M12 5l7 7-7 7" />
-                        </svg>
-                    </a>
-                </div> -->
+                <?php if ($subheadline): ?>
+                    <p class="hero-subheadline text-lg text-[#888888] font-400 leading-relaxed max-w-lg">
+                        <?php echo esc_html($subheadline); ?>
+                    </p>
+                <?php endif; ?>
 
                 <!-- Trust Metrics -->
                 <div class="hero-trust-indicators flex flex-wrap items-center gap-6 mt-4 pt-6 border-t border-white/10">
@@ -79,13 +105,13 @@ if (! defined('ABSPATH')) {
                                 </svg>
                             <?php endfor; ?>
                         </div>
-                        <span class="text-sm font-600 text-foreground">4.9</span>
-                        <span class="text-sm text-[#888888]"><?php esc_html_e('Google Rating', 'evolution-fitness'); ?></span>
+                        <span class="text-sm font-600 text-foreground"><?php echo esc_html($rating_score); ?></span>
+                        <span class="text-sm text-[#888888]"><?php echo esc_html($rating_label); ?></span>
                     </div>
                     <div class="h-4 w-px bg-white/15 hidden sm:block"></div>
                     <div class="flex items-center gap-2">
-                        <span class="text-primary font-800 text-lg">5000+</span>
-                        <span class="text-sm text-[#888888]"><?php esc_html_e('Members Trained', 'evolution-fitness'); ?></span>
+                        <span class="text-primary font-800 text-lg"><?php echo esc_html($members_count); ?></span>
+                        <span class="text-sm text-[#888888]"><?php echo esc_html($members_label); ?></span>
                     </div>
                 </div>
             </div>
@@ -94,48 +120,34 @@ if (! defined('ABSPATH')) {
             <div>
                 <div id="hero-form" class="glass-card rounded-2xl p-7 border border-white/10">
                     <div class="mb-6" id="form-header-wrap">
-                        <span class="section-label block mb-2"><?php esc_html_e('Free Consultation', 'evolution-fitness'); ?></span>
-                        <h2 class="text-2xl font-700 text-foreground leading-tight">
-                            <?php esc_html_e('Start Your Fitness Journey Today', 'evolution-fitness'); ?>
-                        </h2>
-                        <p class="text-sm text-[#888888] mt-2">
-                            <?php esc_html_e('Talk to our certified trainer — 100% free, no commitment.', 'evolution-fitness'); ?>
-                        </p>
+                        <?php if ($form_badge): ?>
+                            <span class="section-label block mb-2"><?php echo esc_html($form_badge); ?></span>
+                        <?php endif; ?>
+                        
+                        <?php if ($form_title): ?>
+                            <h2 class="text-2xl font-700 text-foreground leading-tight">
+                                <?php echo esc_html($form_title); ?>
+                            </h2>
+                        <?php endif; ?>
+
+                        <?php if ($form_sub): ?>
+                            <p class="text-sm text-[#888888] mt-2">
+                                <?php echo esc_html($form_sub); ?>
+                            </p>
+                        <?php endif; ?>
                     </div>
 
-                    <?php echo do_shortcode('[wpforms id="67"]') ?>
+                    <?php 
+                    if ($form_shortcode) {
+                        echo do_shortcode($form_shortcode);
+                    }
+                    ?>
 
-                    <!-- <form id="consultation-form-el" class="flex flex-col gap-4">
-                        <div>
-                            <label for="lead-name" class="text-[12px] font-600 text-[#888888] uppercase tracking-wider block mb-1.5"><`?php esc_html_e('Your Name', 'evolution-fitness'); ?></label>
-                            <input type="text" id="lead-name" name="name" required placeholder="<`?php esc_attr_e('Karthik Rajan', 'evolution-fitness'); ?>" class="input-field w-full px-4 py-3 rounded-xl text-sm font-400" />
-                        </div>
-                        <div>
-                            <label for="lead-phone" class="text-[12px] font-600 text-[#888888] uppercase tracking-wider block mb-1.5"><`?php esc_html_e('Phone Number', 'evolution-fitness'); ?></label>
-                            <input type="tel" id="lead-phone" name="phone" required placeholder="<`?php esc_attr_e('+91 98765 43210', 'evolution-fitness'); ?>" class="input-field w-full px-4 py-3 rounded-xl text-sm font-400" />
-                        </div>
-                        <div>
-                            <label for="lead-goal" class="text-[12px] font-600 text-[#888888] uppercase tracking-wider block mb-1.5"><`?php esc_html_e('Fitness Goal', 'evolution-fitness'); ?></label>
-                            <select id="lead-goal" name="goal" required class="input-field w-full px-4 py-3 rounded-xl text-sm font-400 appearance-none cursor-pointer">
-                                <option value="" disabled selected><`?php esc_html_e('Select your goal', 'evolution-fitness'); ?></option>
-                                <option value="weight-loss"><`?php esc_html_e('Weight Loss', 'evolution-fitness'); ?></option>
-                                <option value="muscle-gain"><`?php esc_html_e('Muscle Gain', 'evolution-fitness'); ?></option>
-                                <option value="strength"><`?php esc_html_e('Strength Training', 'evolution-fitness'); ?></option>
-                                <option value="yoga"><`?php esc_html_e('Yoga & Flexibility', 'evolution-fitness'); ?></option>
-                                <option value="zumba"><`?php esc_html_e('Zumba & Dance Fitness', 'evolution-fitness'); ?></option>
-                                <option value="general"><`?php esc_html_e('General Fitness', 'evolution-fitness'); ?></option>
-                            </select>
-                        </div>
-                        <button type="submit" class="btn-primary w-full py-4 rounded-xl text-[15px] font-700 tracking-wide mt-2 flex items-center justify-center gap-2">
-                            <?php esc_html_e('Get Free Consultation', 'evolution-fitness'); ?>
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M5 12h14M12 5l7 7-7 7" />
-                            </svg>
-                        </button>
-                    </form> -->
-                    <p class="text-center text-[11px] text-[#888888]">
-                        🔒 <?php esc_html_e("No spam. We'll call you within 2 hours.", "evolution-fitness"); ?>
-                    </p>
+                    <?php if ($form_note): ?>
+                        <p class="text-center text-[11px] text-[#888888] mt-4">
+                            <?php echo esc_html($form_note); ?>
+                        </p>
+                    <?php endif; ?>
                 </div>
             </div>
 

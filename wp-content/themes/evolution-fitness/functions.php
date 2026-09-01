@@ -44,6 +44,24 @@ function evolution_fitness_setup()
 add_action('after_setup_theme', 'evolution_fitness_setup');
 
 /**
+ * Register a sidebar
+ */
+function my_register_sidebar()
+{
+  register_sidebar(
+    array(
+      'id' => 'primary',
+      'name' => __('Primary Sidebar'),
+      'before_widget' => '<div class="p-4">',
+      'after_widget' => '</div>',
+      'before_title' => '<h1 class="text-2xl text-3xl font-bold text-primary mb-4">',
+      'after_title' => '</h1>'
+    )
+  );
+}
+add_action('widgets_init', 'my_register_sidebar');
+
+/**
  * Register a custom post type to store submitted form leads.
  */
 function evolution_fitness_register_submission_post_type()

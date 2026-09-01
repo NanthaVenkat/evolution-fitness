@@ -814,6 +814,13 @@
         display: grid
     }
 
+    .single-post-layout {
+        display: grid;
+        width: min(100%, 1200px);
+        margin-inline: auto;
+        gap: 2rem
+    }
+
     .hidden {
         display: none
     }
@@ -1958,6 +1965,10 @@
     }
 
     @media (width>=64rem) {
+        .single-post-layout {
+            grid-template-columns: minmax(0, 1fr) 320px
+        }
+
         .lg\:block {
             display: block
         }
@@ -2579,4 +2590,14 @@
     to {
         transform: rotate(360deg)
     }
+}
+
+#sidebar-primary ul li {
+    margin-bottom: 0.35rem;
+    border-bottom: 1px solid #8080803b;
+    padding: 8px 0;
+}
+
+#sidebar-primary ul {
+    margin-bottom: 0.85rem;
 }

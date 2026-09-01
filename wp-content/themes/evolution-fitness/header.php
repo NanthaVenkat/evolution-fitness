@@ -118,7 +118,7 @@ $form_note      = get_field('hero_form_privacy_note') ?: esc_html__("🔒 No spa
                 <a href="<?php echo esc_url(home_url('/')); ?>" class="flex items-center gap-3 group"
                     aria-label="Evolutions Fitness Club Home">
                     <img src="http://staging.one2onetaxi.com/wp-content/uploads/2026/07/evalution-fitness.svg"
-                        alt="" class="w-[140px] invert">
+                        alt="" class="w-[120px] sm:w-[140px] invert">
                 </a>
 
                 <!-- Desktop Nav Menu -->
@@ -207,24 +207,24 @@ $form_note      = get_field('hero_form_privacy_note') ?: esc_html__("🔒 No spa
                     </div> -->
 
                     <button command="show-modal" commandfor="dialog"
-                        class="btn-primary px-5 py-2.5 rounded-lg text-[13px] font-700 tracking-wide inline-flex items-center gap-2">
+                        class="btn-primary px-5 py-2.5 rounded-lg text-[13px] font-700 tracking-wide hidden xl:inline-flex items-center gap-2">
                         <?php esc_html_e('Book Free Trial', 'evolution-fitness'); ?>
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                             stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M5 12h14M12 5l7 7-7 7" />
                         </svg>
                     </button>
+                    <!-- Mobile Hamburger Menu Button -->
+                    <button id="mobile-menu-btn" class="xl:hidden p-2 text-foreground z-50 relative"
+                        aria-label="<?php esc_attr_e('Open menu', 'evolution-fitness'); ?>">
+                        <div class="w-6 flex flex-col gap-1.5 transition-all">
+                            <span class="h-0.5 bg-current rounded transition-all duration-300"></span>
+                            <span class="h-0.5 bg-current rounded transition-all duration-300"></span>
+                            <span class="h-0.5 bg-current rounded transition-all duration-300"></span>
+                        </div>
+                    </button>
                 </div>
 
-                <!-- Mobile Hamburger Menu Button -->
-                <button id="mobile-menu-btn" class="xl:hidden p-2 text-foreground z-50 relative"
-                    aria-label="<?php esc_attr_e('Open menu', 'evolution-fitness'); ?>">
-                    <div class="w-6 flex flex-col gap-1.5 transition-all">
-                        <span class="h-0.5 bg-current rounded transition-all duration-300"></span>
-                        <span class="h-0.5 bg-current rounded transition-all duration-300"></span>
-                        <span class="h-0.5 bg-current rounded transition-all duration-300"></span>
-                    </div>
-                </button>
             </div>
         </nav>
 

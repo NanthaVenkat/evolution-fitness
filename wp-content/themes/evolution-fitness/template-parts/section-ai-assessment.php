@@ -138,7 +138,6 @@ if (! defined('ABSPATH')) {
                     </div>
 
                     <!-- BMI Gauge meter -->
-                    <!-- BMI Gauge meter -->
                     <div class="bg-muted rounded-xl p-5">
                         <div class="flex justify-between items-center mb-4">
                             <span class="text-sm font-600 text-[#888888]"><?php esc_html_e('BMI Score', 'evolution-fitness'); ?></span>
@@ -172,7 +171,7 @@ if (! defined('ABSPATH')) {
                             <span><`?php esc_html_e('Overweight', 'evolution-fitness'); ?></span>
                             <span><`?php esc_html_e('Obese', 'evolution-fitness'); ?></span>
                         </div> -->
-                        <p class="text-sm font-700 mt-3 text-primary text-center" id="ai-bmi-category"><?php esc_html_e('Healthy Weight', 'evolution-fitness'); ?></p>
+                        <!-- <p class="text-sm font-700 mt-3 text-primary text-center" id="ai-bmi-category"><`?php esc_html_e('Healthy Weight', 'evolution-fitness'); ?></p> -->
                     </div>
 
                     <!-- Recommended Workout -->
@@ -182,12 +181,11 @@ if (! defined('ABSPATH')) {
                     </div>
 
                     <!-- Weekly Schedule list -->
-                    <div class="bg-muted rounded-xl p-5">
-                        <span class="text-[11px] font-700 text-[#888888] uppercase tracking-wider block mb-3"><?php esc_html_e('Weekly Schedule', 'evolution-fitness'); ?></span>
+                    <!-- <div class="bg-muted rounded-xl p-5">
+                        <span class="text-[11px] font-700 text-[#888888] uppercase tracking-wider block mb-3">< ?php esc_html_e('Weekly Schedule', 'evolution-fitness'); ?></span>
                         <div class="flex flex-col gap-1.5" id="ai-weekly-schedule-list">
-                            <!-- Injected JS child items -->
                         </div>
-                    </div>
+                    </div> -->
 
                     <!-- Suggested Membership -->
                     <div class="bg-primary/5 border border-[#222222] rounded-xl p-5">
